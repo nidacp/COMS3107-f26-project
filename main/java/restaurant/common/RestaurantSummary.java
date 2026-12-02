@@ -1,13 +1,14 @@
-/** What the UI receives for features 2 and 3: one restaurant with both of its ratings. */
+package restaurant.common;
+
 public class RestaurantSummary {
     public final String restaurant;
     public final String street;
     public final String zip;
     public final String cuisine;
-    public final String rating;          // review rating (ratings.csv)
-    public final String priceLevel;      // ratings.csv
-    public final String inspectionGrade; // inspections.csv
-    public final String inspectionScore; // inspections.csv
+    public final String rating;
+    public final String priceLevel;
+    public final String inspectionGrade;
+    public final String inspectionScore;
 
     public RestaurantSummary(String restaurant, String street, String zip, String cuisine,
                              String rating, String priceLevel,

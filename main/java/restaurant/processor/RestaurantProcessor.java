@@ -1,0 +1,103 @@
+package restaurant.processor;
+
+import restaurant.data.InspectionReader;
+import restaurant.data.RatingReader;
+import restaurant.data.ZipCodeReader;
+import restaurant.common.Inspection;
+import restaurant.common.Rating;
+import restaurant.common.RestaurantSummary;
+import restaurant.common.ZipCode;
+
+import java.util.*;
+
+public class RestaurantProcessor {
+
+    protected final List<Rating> ratings;
+    protected final List<Inspection> inspections;
+    protected final List<ZipCode> zipCodes;
+
+    public RestaurantProcessor(RatingReader ratingReader,
+                               InspectionReader inspectionReader,
+                               ZipCodeReader zipCodeReader) {
+        Objects.requireNonNull(ratingReader, "ratingReader must not be null");
+        Objects.requireNonNull(inspectionReader, "inspectionReader must not be null");
+        Objects.requireNonNull(zipCodeReader, "zipCodeReader must not be null");
+
+        this.ratings = Collections.unmodifiableList(ratingReader.readRatings());
+        this.inspections = Collections.unmodifiableList(inspectionReader.readInspections());
+        this.zipCodes = Collections.unmodifiableList(zipCodeReader.readZipCodes());
+    }
+
+    public Optional<Inspection> getInspectionForRestaurant(String name) {
+        requireNonBlank(name, "Restaurant name");
+        return findInspection(name);
+    }
+
+    public Optional<RestaurantSummary> getRestaurantInfo(String name) {
+        requireNonBlank(name, "Restaurant name");
+        for (Rating rating : ratings) {
+            if (sameText(rating.restaurant, name)) {
+                return Optional.of(buildSummary(rating));
+            }
+        }
+        return Optional.empty();
+    }
+
+    public List<RestaurantSummary> getRestaurantsInNeighborhood(String neighborhood) {
+        requireNonBlank(neighborhood, "Neighborhood");
+
+        Set<String> zipsInNeighborhood = new HashSet<>();
+        for (ZipCode zipCode : zipCodes) {
+            if (sameText(zipCode.neighborhood, neighborhood)) {
+                zipsInNeighborhood.add(zipCode.zip.trim());
+            }
+        }
+
+        List<RestaurantSummary> results = new ArrayList<>();
+        for (Rating rating : ratings) {
+            if (rating.zip != null && zipsInNeighborhood.contains(rating.zip.trim())) {
+                results.add(buildSummary(rating));
+            }
+        }
+
+        results.sort((a, b) -> a.restaurant.compareToIgnoreCase(b.restaurant));
+        return results;
+    }
+
+    private RestaurantSummary buildSummary(Rating rating) {
+        String street = "N/A";
+        String grade = "N/A";
+        String score = "N/A";
+
+        Optional<Inspection> result = findInspection(rating.restaurant);
+        if (result.isPresent()) {
+            Inspection inspection = result.get();
+            if (inspection.street != null) street = inspection.street;
+            if (inspection.grade != null) grade = inspection.grade;
+            if (inspection.score != null) score = inspection.score;
+        }
+
+        return new RestaurantSummary(
+                rating.restaurant, street, rating.zip, rating.cuisine,
+                rating.rating, rating.priceLevel, grade, score);
+    }
+
+    private Optional<Inspection> findInspection(String name) {
+        for (Inspection inspection : inspections) {
+            if (sameText(inspection.restaurant, name)) {
+                return Optional.of(inspection);
+            }
+        }
+        return Optional.empty();
+    }
+
+    private static boolean sameText(String a, String b) {
+        return a != null && b != null && a.trim().equalsIgnoreCase(b.trim());
+    }
+
+    private static void requireNonBlank(String value, String label) {
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException(label + " must not be empty.");
+        }
+    }
+}

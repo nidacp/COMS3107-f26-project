@@ -1,0 +1,102 @@
+package restaurant.ui;
+
+import restaurant.processor.RestaurantProcessor;
+import restaurant.common.Inspection;
+import restaurant.common.RestaurantSummary;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.Scanner;
+
+public class UI {
+    private final RestaurantProcessor processor;
+    private boolean inputEnded;
+
+    public UI(RestaurantProcessor processor) {
+        this.processor = processor;
+    }
+
+    public void doInspectionForRestaurant(Scanner scanner) {
+        String name = readInput(scanner, "Enter a restaurant name: ");
+        if (name == null) return;
+        if (name.isEmpty()) {
+            System.out.println("No data found");
+            return;
+        }
+        Optional<Inspection> inspection = processor.getInspectionForRestaurant(name);
+        if (inspection.isPresent()) {
+            System.out.println(inspection.get());
+        } else {
+            System.out.println("No data found");
+        }
+    }
+
+    public void doRestaurantInfo(Scanner scanner) {
+        String name = readInput(scanner, "Enter a restaurant name: ");
+        if (name == null) return;
+        if (name.isEmpty()) {
+            System.out.println("No data found");
+            return;
+        }
+        Optional<RestaurantSummary> summary = processor.getRestaurantInfo(name);
+        if (summary.isPresent()) {
+            System.out.println(summary.get());
+        } else {
+            System.out.println("No data found");
+        }
+    }
+
+    public void doRestaurantsInNeighborhood(Scanner scanner) {
+        String name = readInput(scanner, "Enter a neighborhood name: ");
+        if (name == null) return;
+        if (name.isEmpty()) {
+            System.out.println("No data found");
+            return;
+        }
+        List<RestaurantSummary> restaurants = processor.getRestaurantsInNeighborhood(name);
+        if (restaurants.isEmpty()) {
+            System.out.println("No data found");
+        } else {
+            for (RestaurantSummary restaurant : restaurants) {
+                System.out.println(restaurant);
+            }
+        }
+    }
+
+    public void showMenu() {
+        System.out.println("1: Show inspection for restaurant");
+        System.out.println("2: Show restaurant info");
+        System.out.println("3: Get restaurants in neighborhood");
+        System.out.println("0: Exit");
+    }
+
+    public void start() {
+        Scanner scanner = new Scanner(System.in);
+        inputEnded = false;
+        while (!inputEnded) {
+            showMenu();
+            String option = readInput(scanner, "Hello! Please select an option: ");
+            if (option == null) break;
+            if (option.equals("1")) {
+                doInspectionForRestaurant(scanner);
+            } else if (option.equals("2")) {
+                doRestaurantInfo(scanner);
+            } else if (option.equals("3")) {
+                doRestaurantsInNeighborhood(scanner);
+            } else if (option.equals("0")) {
+                break;
+            } else {
+                System.out.println("Invalid selection");
+            }
+        }
+    }
+
+    private String readInput(Scanner scanner, String prompt) {
+        System.out.println(prompt);
+        if (!scanner.hasNextLine()) {
+            inputEnded = true;
+            return null;
+        }
+        return scanner.nextLine().trim();
+    }
+}
