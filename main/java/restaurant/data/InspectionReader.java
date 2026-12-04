@@ -1,12 +1,11 @@
 package restaurant.data;
 
-import restaurant.common.Inspection;
-
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import restaurant.common.Inspection;
 
 public class InspectionReader {
     protected String filename;
@@ -71,7 +70,7 @@ public class InspectionReader {
         throw new IllegalStateException("CSV header is missing required columns.");
     }
 
-    private static String[] splitCsvLine(String line) {
+    static String[] splitCsvLine(String line) {
         String[] parts = line.split(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)", -1);
         for (int i = 0; i < parts.length; i++) {
             String p = parts[i].trim();
