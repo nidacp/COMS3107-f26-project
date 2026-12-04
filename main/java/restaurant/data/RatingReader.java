@@ -22,7 +22,7 @@ public class RatingReader {
         List<Rating> ratings = new ArrayList<>();
         try (Scanner scanner = new Scanner(new File(filename))) {
 
-            String[] header = scanner.nextLine().split(",");
+            String[] header = InspectionReader.splitCsvLine(scanner.nextLine());
             int restaurantIndex = findColumn(header, "DBA");
             int zipIndex = findColumn(header, "ZIPCODE");
             int cuisineIndex = findColumn(header, "CUISINE DESCRIPTION");
@@ -30,10 +30,16 @@ public class RatingReader {
             int priceLevelIndex = findColumn(header, "PRICE LEVEL");
 
             while (scanner.hasNextLine()) {
-                String[] fields = scanner.nextLine().split(",");
+                String[] fields = InspectionReader.splitCsvLine(scanner.nextLine());
 
-                if (fields.length <= restaurantIndex || fields.length <= zipIndex || fields.length <= cuisineIndex ||
-                        fields.length <= ratingIndex || fields.length <= priceLevelIndex) {
+                // Trailing blank fields don't count, so a row missing its last value is skipped.
+                int length = fields.length;
+                while (length > 0 && fields[length - 1].isEmpty()) {
+                    length--;
+                }
+
+                if (length <= restaurantIndex || length <= zipIndex || length <= cuisineIndex ||
+                        length <= ratingIndex || length <= priceLevelIndex) {
                     continue;
                 }
 
