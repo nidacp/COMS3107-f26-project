@@ -63,10 +63,31 @@ public class UI {
         }
     }
 
+    public void doSearchByNeighborhoodAndCuisine(Scanner scanner) {
+        String neighborhood = readInput(scanner, "Enter a neighborhood name: ");
+        if (neighborhood == null) return;
+        String cuisine = readInput(scanner, "Enter a cuisine type: ");
+        if (cuisine == null) return;
+        if (neighborhood.isEmpty() || cuisine.isEmpty()) {
+            System.out.println("No restaurants found");
+            return;
+        }
+        List<RestaurantSummary> restaurants =
+                processor.getRestaurantsByNeighborhoodAndCuisine(neighborhood, cuisine);
+        if (restaurants.isEmpty()) {
+            System.out.println("No restaurants found");
+        } else {
+            for (RestaurantSummary restaurant : restaurants) {
+                System.out.println(restaurant);
+            }
+        }
+    }
+
     public void showMenu() {
         System.out.println("1: Show inspection for restaurant");
         System.out.println("2: Show restaurant info");
         System.out.println("3: Get restaurants in neighborhood");
+        System.out.println("4: Search by neighborhood and cuisine");
         System.out.println("0: Exit");
     }
 
@@ -83,6 +104,8 @@ public class UI {
                 doRestaurantInfo(scanner);
             } else if (option.equals("3")) {
                 doRestaurantsInNeighborhood(scanner);
+            } else if (option.equals("4")) {
+                doSearchByNeighborhoodAndCuisine(scanner);
             } else if (option.equals("0")) {
                 break;
             } else {

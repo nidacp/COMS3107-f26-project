@@ -64,6 +64,19 @@ public class RestaurantProcessor {
         return results;
     }
 
+    public List<RestaurantSummary> getRestaurantsByNeighborhoodAndCuisine(String neighborhood, String cuisine) {
+        requireNonBlank(neighborhood, "Neighborhood");
+        requireNonBlank(cuisine, "Cuisine");
+
+        List<RestaurantSummary> results = new ArrayList<>();
+        for (RestaurantSummary summary : getRestaurantsInNeighborhood(neighborhood)) {
+            if (sameText(summary.cuisine, cuisine)) {
+                results.add(summary);
+            }
+        }
+        return results; // already sorted alphabetically by restaurant name
+    }
+
     private RestaurantSummary buildSummary(Rating rating) {
         String street = "N/A";
         String grade = "N/A";
