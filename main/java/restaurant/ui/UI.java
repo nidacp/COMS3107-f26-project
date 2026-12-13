@@ -163,6 +163,27 @@ public class UI {
             try {
                 
                 minRating = Double.parseDouble(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid selection");
+                continue;
+            }
+
+            if (minRating >= 0 && minRating <= 5) break;
+
+            
+            System.out.println("Invalid selection");
+        }
+
+        String minGrade;
+        while(true) {
+            minGrade = readInput(scanner, "Enter a minimum inspection grade (A, B, or C): ");
+            if (minGrade == null) return;
+
+            if (minGrade.equalsIgnoreCase("A") || minGrade.equalsIgnoreCase("B")
+                    || minGrade.equalsIgnoreCase("C")) break;
+
+            System.out.println("Invalid selection");
+        }
     public void showMenu() {
         System.out.println("1: Show inspection for restaurant");
         System.out.println("2: Show restaurant info");
