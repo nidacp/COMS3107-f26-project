@@ -179,6 +179,14 @@ public class RestaurantProcessor {
         List<RestaurantSummary> restaurants = getRestaurantsInNeighborhood(neighborhood);
         
         List<RestaurantSummary> results = new ArrayList<>();
+
+        for (RestaurantSummary restaurant : restaurants) {
+            
+            
+            Double rating = parseRating(restaurant.rating);
+            
+            if (rating == null || !Double.isFinite(rating) || rating < minRating) continue;
+        return results;
     private static Double parseRating(String rating) {
 
         if (rating == null) return null;
