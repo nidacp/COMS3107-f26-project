@@ -149,6 +149,20 @@ public class UI {
         }
     }
 
+    public void doTopRestaurants(Scanner scanner) {
+        
+        String neighborhood = readInput(scanner, "Enter a neighborhood name: ");
+        
+        if(neighborhood == null) return;
+
+        double minRating;
+        while(true) {
+            String input = readInput(scanner, "Enter a minimum review rating (0-5): ");
+            if (input == null) return;
+
+            try {
+                
+                minRating = Double.parseDouble(input);
     public void showMenu() {
         System.out.println("1: Show inspection for restaurant");
         System.out.println("2: Show restaurant info");
