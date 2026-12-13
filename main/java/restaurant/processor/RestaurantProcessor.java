@@ -105,6 +105,34 @@ public class RestaurantProcessor {
     }
 
     public List<RestaurantSummary> getRestaurantsByPriceLevel(String neighborhood, int maxPriceLevel) {
+        
+        requireNonBlank(neighborhood, "Neighborhood");
+
+        if (maxPriceLevel < 1 || maxPriceLevel > 4) {
+
+            throw new IllegalArgumentException("Price level must be between 1 and 4.");
+        
+        }
+
+        // Group the alphabetical neighborhood results by price, highest first.
+        Map<Integer, List<RestaurantSummary>> byPrice = new TreeMap<>(Comparator.reverseOrder());
+        
+        for (RestaurantSummary summary : getRestaurantsInNeighborhood(neighborhood)) {
+            if(summary.priceLevel == null) continue;
+
+            int priceLevel;
+            
+            try {
+                priceLevel = Integer.parseInt(summary.priceLevel.trim());
+            } 
+            catch (NumberFormatException e) {
+                continue;
+            }
+
+            if (priceLevel >= 1 && priceLevel <= maxPriceLevel) {
+                byPrice.computeIfAbsent(priceLevel, level -> new ArrayList<>()).add(summary);
+            }
+        }
     private static Double parseRating(String rating) {
         if (rating == null) return null;
         try {
