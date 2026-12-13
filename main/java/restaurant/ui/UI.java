@@ -155,6 +155,7 @@ public class UI {
         System.out.println("3: Get restaurants in neighborhood");
         System.out.println("4: Search by neighborhood and cuisine");
         System.out.println("5: Best restaurants by cuisine in neighborhood");
+        System.out.println("6: Restaurants by price level");
         System.out.println("0: Exit");
     }
 
@@ -175,6 +176,8 @@ public class UI {
                 doSearchByNeighborhoodAndCuisine(scanner);
             } else if (option.equals("5")) {
                 doBestRestaurantsByCuisine(scanner);
+            } else if (option.equals("6")) {
+                doRestaurantsByPriceLevel(scanner);
             } else if (option.equals("0")) {
                 break;
             } else {
