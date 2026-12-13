@@ -132,6 +132,23 @@ public class UI {
             return;
 
         }
+
+        List<RestaurantSummary> restaurants =
+                
+                processor.getRestaurantsByPriceLevel(neighborhood, maxPriceLevel);
+        if(restaurants.isEmpty()) {
+            
+            System.out.println("No restaurants found");
+        } 
+        else {
+            
+            
+            for (RestaurantSummary restaurant : restaurants) {
+                System.out.println(restaurant);
+            }
+        }
+    }
+
     public void showMenu() {
         System.out.println("1: Show inspection for restaurant");
         System.out.println("2: Show restaurant info");
