@@ -194,6 +194,7 @@ public class UI {
 
             try {
                 limit = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
                 System.out.println("Invalid selection");
                 continue;
             }
@@ -206,6 +207,23 @@ public class UI {
         if(neighborhood.isBlank()) {
             System.out.println("No restaurants found");
             
+        }
+
+        List<RestaurantSummary> restaurants =
+                processor.getTopRestaurants(neighborhood, minRating, minGrade, limit);
+
+        if(restaurants.isEmpty()) {
+            
+            System.out.println("No restaurants found");
+            
+            return;
+        }
+
+        for (RestaurantSummary restaurant : restaurants) {
+           
+            System.out.println(restaurant);
+        }
+    }
     public void showMenu() {
         System.out.println("1: Show inspection for restaurant");
         System.out.println("2: Show restaurant info");
