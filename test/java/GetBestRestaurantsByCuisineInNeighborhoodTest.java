@@ -16,5 +16,15 @@ class GetBestRestaurantsByCuisineInNeighborhoodTest {
 
         assertEquals(List.of("Prince St Pizza", "Two Boots Pizza", "One More Thai"), names);
     }
+
+    @Test
+    void returnsEmptyListForAnUnknownNeighborhood() {
+        assertTrue(processor.getBestRestaurantsByCuisineInNeighborhood("Atlantis").isEmpty());
+    }
+
+    @Test
+    void rejectsBlankNeighborhood() {
+        assertThrows(IllegalArgumentException.class,
+                () -> processor.getBestRestaurantsByCuisineInNeighborhood(" "));
     }
 }
