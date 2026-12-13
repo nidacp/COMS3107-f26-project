@@ -102,6 +102,15 @@ public class UI {
     }
 
     public void doRestaurantsByPriceLevel(Scanner scanner) {
+        String neighborhood = readInput(scanner, "Enter a neighborhood name: ");
+        
+        if(neighborhood == null) return;
+
+        int maxPriceLevel;
+        
+        while (true) {
+            
+            String selection = readInput(scanner, "Enter a maximum price level (1-4): ");
     public void showMenu() {
         System.out.println("1: Show inspection for restaurant");
         System.out.println("2: Show restaurant info");
