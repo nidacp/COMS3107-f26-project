@@ -194,7 +194,18 @@ public class RestaurantProcessor {
             
             if (gradeIndex < 0 || gradeIndex > maxGradeIndex) continue;
 
+            
+            results.add(restaurant);
+            
+            if (results.size() == limit) break;
+        }
+
+        
+        
+        
         return results;
+    }
+
     private static Double parseRating(String rating) {
 
         if (rating == null) return null;
