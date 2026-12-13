@@ -77,6 +77,42 @@ public class RestaurantProcessor {
         return results; // already sorted alphabetically by restaurant name
     }
 
+    /**
+     * For each cuisine present in the neighborhood, returns the restaurant(s) with the highest
+     * review rating (ties are all included). Results are ordered by cuisine, then restaurant name.
+     * Restaurants whose rating is not a number are ignored.
+     */
+    public List<RestaurantSummary> getBestRestaurantsByCuisineInNeighborhood(String neighborhood) {
+        requireNonBlank(neighborhood, "Neighborhood");
+
+        Map<String, List<RestaurantSummary>> byCuisine = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        for (RestaurantSummary summary : getRestaurantsInNeighborhood(neighborhood)) {
+            if (summary.cuisine != null && parseRating(summary.rating) != null) {
+                byCuisine.computeIfAbsent(summary.cuisine.trim(), k -> new ArrayList<>()).add(summary);
+            }
+        }
+
+        List<RestaurantSummary> results = new ArrayList<>();
+        for (List<RestaurantSummary> group : byCuisine.values()) {
+            double best = group.stream().mapToDouble(s -> parseRating(s.rating)).max().getAsDouble();
+            for (RestaurantSummary summary : group) {
+                if (parseRating(summary.rating) == best) {
+                    results.add(summary);
+                }
+            }
+        }
+        return results;
+    }
+
+    private static Double parseRating(String rating) {
+        if (rating == null) return null;
+        try {
+            return Double.valueOf(rating.trim());
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
     private RestaurantSummary buildSummary(Rating rating) {
         String street = "N/A";
         String grade = "N/A";
