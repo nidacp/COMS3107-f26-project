@@ -186,6 +186,14 @@ public class RestaurantProcessor {
             Double rating = parseRating(restaurant.rating);
             
             if (rating == null || !Double.isFinite(rating) || rating < minRating) continue;
+
+            
+            String grade = restaurant.inspectionGrade.trim().toUpperCase(Locale.ROOT);
+            
+            int gradeIndex = grades.indexOf(grade);
+            
+            if (gradeIndex < 0 || gradeIndex > maxGradeIndex) continue;
+
         return results;
     private static Double parseRating(String rating) {
 
