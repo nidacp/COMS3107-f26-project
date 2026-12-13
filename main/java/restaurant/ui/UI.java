@@ -194,6 +194,18 @@ public class UI {
 
             try {
                 limit = Integer.parseInt(input);
+                System.out.println("Invalid selection");
+                continue;
+            }
+
+            if (limit > 0) break;
+
+            System.out.println("Invalid selection");
+        }
+
+        if(neighborhood.isBlank()) {
+            System.out.println("No restaurants found");
+            
     public void showMenu() {
         System.out.println("1: Show inspection for restaurant");
         System.out.println("2: Show restaurant info");
