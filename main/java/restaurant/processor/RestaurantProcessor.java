@@ -104,18 +104,22 @@ public class RestaurantProcessor {
         return results;
     }
 
+    public List<RestaurantSummary> getRestaurantsByPriceLevel(String neighborhood, int maxPriceLevel) {
     private static Double parseRating(String rating) {
         if (rating == null) return null;
         try {
             return Double.valueOf(rating.trim());
         } catch (NumberFormatException e) {
+        catch (NumberFormatException e) {
             return null;
         }
     }
 
     private RestaurantSummary buildSummary(Rating rating) {
         String street = "N/A";
+        
         String grade = "N/A";
+        
         String score = "N/A";
 
         Optional<Inspection> result = findInspection(rating.restaurant);
