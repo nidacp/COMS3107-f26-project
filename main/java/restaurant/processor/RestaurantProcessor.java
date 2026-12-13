@@ -114,7 +114,6 @@ public class RestaurantProcessor {
         
         }
 
-        // Group the alphabetical neighborhood results by price, highest first.
         Map<Integer, List<RestaurantSummary>> byPrice = new TreeMap<>(Comparator.reverseOrder());
         
         for (RestaurantSummary summary : getRestaurantsInNeighborhood(neighborhood)) {
@@ -146,6 +145,9 @@ public class RestaurantProcessor {
 
     }
 
+    public List<RestaurantSummary> getTopRestaurants(
+            
+            
     private static Double parseRating(String rating) {
 
         if (rating == null) return null;
