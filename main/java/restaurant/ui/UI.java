@@ -101,6 +101,7 @@ public class UI {
         }
     }
 
+    public void doRestaurantsByPriceLevel(Scanner scanner) {
     public void showMenu() {
         System.out.println("1: Show inspection for restaurant");
         System.out.println("2: Show restaurant info");
