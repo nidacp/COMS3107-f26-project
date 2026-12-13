@@ -111,6 +111,27 @@ public class UI {
         while (true) {
             
             String selection = readInput(scanner, "Enter a maximum price level (1-4): ");
+            
+            if (selection == null) return;
+
+            try {
+                maxPriceLevel = Integer.parseInt(selection);
+            } catch (NumberFormatException e) {
+                maxPriceLevel = 0;
+            }
+
+            if (maxPriceLevel >= 1 && maxPriceLevel <= 4) break;
+            
+            System.out.println("Invalid selection");
+        }
+
+        if (neighborhood.isBlank()) {
+            
+            System.out.println("No restaurants found");
+            
+            return;
+
+        }
     public void showMenu() {
         System.out.println("1: Show inspection for restaurant");
         System.out.println("2: Show restaurant info");
