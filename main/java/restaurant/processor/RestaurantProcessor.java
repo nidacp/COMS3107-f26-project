@@ -133,6 +133,19 @@ public class RestaurantProcessor {
                 byPrice.computeIfAbsent(priceLevel, level -> new ArrayList<>()).add(summary);
             }
         }
+
+        List<RestaurantSummary> results = new ArrayList<>();
+
+        for (List<RestaurantSummary> group : byPrice.values()) {
+            
+            results.addAll(group);
+
+        }
+
+        return results;
+
+    }
+
     private static Double parseRating(String rating) {
         if (rating == null) return null;
         try {
