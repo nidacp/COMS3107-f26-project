@@ -207,6 +207,7 @@ public class UI {
         if(neighborhood.isBlank()) {
             System.out.println("No restaurants found");
             
+            return;
         }
 
         List<RestaurantSummary> restaurants =
@@ -224,6 +225,7 @@ public class UI {
             System.out.println(restaurant);
         }
     }
+
     public void showMenu() {
         System.out.println("1: Show inspection for restaurant");
         System.out.println("2: Show restaurant info");
@@ -254,6 +256,8 @@ public class UI {
                 doBestRestaurantsByCuisine(scanner);
             } else if (option.equals("6")) {
                 doRestaurantsByPriceLevel(scanner);
+            } else if (option.equals("7")) {
+                doTopRestaurants(scanner);
             } else if (option.equals("0")) {
                 break;
             } else {
