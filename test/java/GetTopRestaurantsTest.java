@@ -2,17 +2,11 @@ import org.junit.jupiter.api.Test;
 import restaurant.common.Inspection;
 import restaurant.common.Rating;
 import restaurant.common.RestaurantSummary;
-import restaurant.common.ZipCode;
-import restaurant.data.InspectionReader;
-import restaurant.data.RatingReader;
-import restaurant.data.ZipCodeReader;
 import restaurant.processor.RestaurantProcessor;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 class GetTopRestaurantsTest {
 
@@ -23,9 +17,7 @@ class GetTopRestaurantsTest {
         List<RestaurantSummary> results =
                 processor.getTopRestaurants("  hArLeM  ", 4.5, " b ", 10);
 
-        assertEquals(2, results.size());
-        assertEquals("Alpha Cafe", results.get(0).restaurant);
-        assertEquals("Bravo Cafe", results.get(1).restaurant);
+        assertEquals(List.of("Clinton St Bakery", "One More Thai"), NeighborhoodTestData.names(results));
     }
 
     @Test
@@ -33,8 +25,7 @@ class GetTopRestaurantsTest {
         List<RestaurantSummary> results =
                 processor.getTopRestaurants("Harlem", 4.5, "B", 1);
 
-        assertEquals(1, results.size());
-        assertEquals("Alpha Cafe", results.get(0).restaurant);
+        assertEquals(List.of("Clinton St Bakery"), NeighborhoodTestData.names(results));
     }
 
     @Test
@@ -48,7 +39,7 @@ class GetTopRestaurantsTest {
                 processor.getTopRestaurants("Harlem", 0, "C", 10);
 
         assertEquals(4, results.size());
-        assertEquals("Grade C Cafe", results.get(3).restaurant);
+        assertEquals("POST", results.get(3).restaurant);
     }
 
     @Test
@@ -94,50 +85,29 @@ class GetTopRestaurantsTest {
     }
 
     private RestaurantProcessor makeProcessor() {
-        RatingReader ratings = new RatingReader("unused.csv") {
-            @Override
-            public List<Rating> readRatings() {
-                return List.of(
-                        rating("Bravo Cafe", "10027", "4.5"),
-                        rating("Alpha Cafe", "10027", "4.8"),
-                        rating("Below Cafe", "10027", "4.4"),
-                        rating("Grade C Cafe", "10027", "4.9"),
+        return NeighborhoodTestData.processorWith(
+                List.of(
+                        rating("One More Thai", "10027", "4.5"),
+                        rating("Clinton St Bakery", "10027", "4.8"),
+                        rating("High Life Burger", "10027", "4.4"),
+                        rating("POST", "10027", "4.9"),
                         rating("Pending Cafe", "10027", "4.9"),
                         rating("Missing Inspection", "10027", "4.9"),
                         rating("Missing Rating", "10027", null),
                         rating("Invalid Rating", "10027", "NaN"),
                         rating("Chelsea Cafe", "10001", "4.9")
-                );
-            }
-        };
-
-        InspectionReader inspections = new InspectionReader("unused.csv") {
-            @Override
-            public List<Inspection> readInspections() {
-                return List.of(
-                        inspection("Alpha Cafe", "10027", "A"),
-                        inspection("Bravo Cafe", "10027", " b "),
-                        inspection("Below Cafe", "10027", "A"),
-                        inspection("Grade C Cafe", "10027", "C"),
+                ),
+                List.of(
+                        inspection("Clinton St Bakery", "10027", "A"),
+                        inspection("One More Thai", "10027", " b "),
+                        inspection("High Life Burger", "10027", "A"),
+                        inspection("POST", "10027", "C"),
                         inspection("Pending Cafe", "10027", "Z"),
                         inspection("Missing Rating", "10027", "A"),
                         inspection("Invalid Rating", "10027", "A"),
                         inspection("Chelsea Cafe", "10001", "A")
-                );
-            }
-        };
-
-        ZipCodeReader zipCodes = new ZipCodeReader("unused.csv") {
-            @Override
-            public List<ZipCode> readZipCodes() {
-                return List.of(
-                        new ZipCode("Manhattan", "Harlem", "10027"),
-                        new ZipCode("Manhattan", "Chelsea", "10001")
-                );
-            }
-        };
-
-        return new RestaurantProcessor(ratings, inspections, zipCodes);
+                )
+        );
     }
 
     private Rating rating(String name, String zip, String rating) {
