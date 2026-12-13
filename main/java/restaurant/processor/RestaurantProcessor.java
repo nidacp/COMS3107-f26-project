@@ -158,6 +158,27 @@ public class RestaurantProcessor {
             
             throw new IllegalArgumentException("Review rating must be between 0 and 5.");
         }
+
+        List<String> grades = List.of("A", "B", "C");
+       
+        
+        int maxGradeIndex = grades.indexOf(minGrade.trim().toUpperCase(Locale.ROOT));
+        
+        
+        if (maxGradeIndex < 0) {
+            throw new IllegalArgumentException("Inspection grade must be A, B, or C.");
+        }
+
+        
+        
+        
+        if (limit < 1) {
+            throw new IllegalArgumentException("Number of restaurants must be positive.");
+        }
+
+        List<RestaurantSummary> restaurants = getRestaurantsInNeighborhood(neighborhood);
+        
+        List<RestaurantSummary> results = new ArrayList<>();
     private static Double parseRating(String rating) {
 
         if (rating == null) return null;
