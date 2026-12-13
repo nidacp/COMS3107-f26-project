@@ -147,10 +147,12 @@ public class RestaurantProcessor {
     }
 
     private static Double parseRating(String rating) {
+
         if (rating == null) return null;
+
         try {
             return Double.valueOf(rating.trim());
-        } catch (NumberFormatException e) {
+        } 
         catch (NumberFormatException e) {
             return null;
         }
