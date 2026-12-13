@@ -148,6 +148,16 @@ public class RestaurantProcessor {
     public List<RestaurantSummary> getTopRestaurants(
             
             
+            String neighborhood, double minRating, String minGrade, int limit) {
+        
+        requireNonBlank(neighborhood, "Neighborhood");
+        
+        requireNonBlank(minGrade, "Inspection grade");
+
+        if(!Double.isFinite(minRating) || minRating < 0 || minRating > 5) {
+            
+            throw new IllegalArgumentException("Review rating must be between 0 and 5.");
+        }
     private static Double parseRating(String rating) {
 
         if (rating == null) return null;
