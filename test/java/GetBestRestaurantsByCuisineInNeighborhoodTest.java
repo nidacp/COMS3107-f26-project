@@ -16,3 +16,5 @@ class GetBestRestaurantsByCuisineInNeighborhoodTest {
 
         assertEquals(List.of("Prince St Pizza", "Two Boots Pizza", "One More Thai"), names);
     }
+    }
+}
