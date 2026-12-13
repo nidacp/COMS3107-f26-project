@@ -184,6 +184,16 @@ public class UI {
 
             System.out.println("Invalid selection");
         }
+
+        int limit;
+        
+        while(true) {
+            String input = readInput(scanner, "Enter the number of restaurants to show: ");
+            
+            if (input == null) return;
+
+            try {
+                limit = Integer.parseInt(input);
     public void showMenu() {
         System.out.println("1: Show inspection for restaurant");
         System.out.println("2: Show restaurant info");
@@ -191,6 +201,7 @@ public class UI {
         System.out.println("4: Search by neighborhood and cuisine");
         System.out.println("5: Best restaurants by cuisine in neighborhood");
         System.out.println("6: Restaurants by price level");
+        System.out.println("7: Top N restaurants by inspection grade and rating");
         System.out.println("0: Exit");
     }
 
